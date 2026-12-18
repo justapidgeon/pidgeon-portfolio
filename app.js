@@ -297,10 +297,9 @@ const FEATURED_PROJECTS = [
         subtitle: 'Personal Character Series',
         description: 'Sixteen thematic character variations of the core pidgeon mascot — spanning seasonal editions, pop-culture homages, and studio badges.',
         tags: ['Character Design', 'Branding', 'Illustration'],
-        cover: 'assets/images/Graphics/pidgeons/honey-pidgeon.png',
+        cover: 'assets/images/Graphics/pidgeons/the-original.png',
         contain: true,
         imagePaths: [
-            'assets/images/Graphics/pidgeons/honey-pidgeon.png',
             'assets/images/Graphics/pidgeons/the-original.png',
             'assets/images/Graphics/pidgeons/beanie-pidge.png',
             'assets/images/Graphics/pidgeons/beanie-pidge-white.png',
@@ -316,6 +315,7 @@ const FEATURED_PROJECTS = [
             'assets/images/Graphics/pidgeons/st.-pidgeon.png',
             'assets/images/Graphics/pidgeons/reign-the-pidgeon.png',
             'assets/images/Graphics/pidgeons/admin-pidgeon.png',
+            'assets/images/Graphics/pidgeons/honey-pidgeon.png',
         ],
     },
 ];
