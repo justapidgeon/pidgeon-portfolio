@@ -121,25 +121,15 @@ body {
     color: var(--text);
 }
 
-.logo-circle {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: 1.5px solid var(--text);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 1.15rem;
-    line-height: 1;
-    color: var(--text);
-    transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+.logo-mark {
+    height: 30px;
+    width: auto;
+    display: block;
+    transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
-.logo-emblem:hover .logo-circle {
-    border-color: var(--accent-light);
-    color: var(--accent-light);
+.logo-emblem:hover .logo-mark {
+    opacity: 0.82;
     transform: scale(1.06);
 }
 
@@ -423,18 +413,21 @@ body {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 45%, rgba(0, 0, 0, 0.75) 100%);
+    z-index: 2;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 50%, rgba(0, 0, 0, 0.78) 100%);
     pointer-events: none;
 }
 
 .hero-arch img {
-    width: 82%;
-    height: 82%;
-    object-fit: contain;
-    filter: grayscale(100%) contrast(1.08);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    filter: grayscale(100%) contrast(1.06);
     transition: transform 0.7s cubic-bezier(0.2, 1, 0.3, 1), filter 0.5s ease;
     position: relative;
     z-index: 1;
+    display: block;
 }
 
 .hero-arch:hover img {
@@ -447,13 +440,13 @@ body {
     bottom: 1rem;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 2;
+    z-index: 3;
     font-family: var(--font-mono);
     font-size: 0.65rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--stone);
-    opacity: 0.7;
+    opacity: 0.85;
     white-space: nowrap;
 }
 
@@ -528,6 +521,18 @@ body {
     text-transform: uppercase;
 }
 
+.client-mark--pidgeon img {
+    height: 28px;
+    width: auto;
+    display: block;
+    opacity: 0.92;
+    transition: opacity 0.25s ease;
+}
+
+.client-mark--pidgeon:hover img {
+    opacity: 1;
+}
+
 /* ---- WORK MARQUEE TICKER ---- */
 .work-ticker {
     width: 100%;
@@ -570,20 +575,41 @@ body {
 .tilted-showcase {
     position: relative;
     overflow: hidden;
-    padding: 4.5rem 0 5.5rem;
+    padding: 5rem 0 6rem;
+}
+
+.tilted-stage {
+    width: 114%;
+    margin-left: -7%;
+    transform: rotate(-3.2deg);
 }
 
 .tilted-track {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(220px, 1fr));
+    display: flex;
+    width: max-content;
+    animation: tilted-scroll 34s linear infinite;
+    will-change: transform;
+}
+
+.tilted-showcase:hover .tilted-track {
+    animation-play-state: paused;
+}
+
+.tilted-group {
+    display: flex;
     gap: 1.15rem;
-    width: 112%;
-    margin-left: -6%;
-    transform: rotate(-3.2deg);
+    padding-right: 1.15rem;
+    flex-shrink: 0;
+}
+
+@keyframes tilted-scroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(calc(-100% / 3)); }
 }
 
 .tilted-card {
     position: relative;
+    flex: 0 0 clamp(220px, 21vw, 310px);
     aspect-ratio: 4 / 4.7;
     overflow: hidden;
     background: var(--surface);
@@ -835,7 +861,7 @@ body {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    padding: 1rem;
+    padding: 0.5rem;
     display: block;
     transition: transform 0.6s ease;
 }
@@ -1463,11 +1489,6 @@ footer {
     }
     .contact-grid {
         grid-template-columns: 1fr;
-    }
-    .tilted-track {
-        grid-template-columns: repeat(5, 220px);
-        width: max-content;
-        margin-left: -2rem;
     }
     .footer-inner {
         flex-direction: column;

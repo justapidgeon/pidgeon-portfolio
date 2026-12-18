@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>pidgeon — Visual &amp; Brand Design Studio</title>
     <meta name="description" content="Freelance Visual, Graphic and UI Designer based in North Carolina — logo design, brand identity systems, and custom graphics.">
+    <link rel="icon" type="image/png" href="assets/pidgeon-logo.png">
     <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Instrument+Serif:ital,wght@0,400;1,400&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -16,7 +17,7 @@
     <!-- NAVBAR -->
     <nav class="navbar" id="navbar">
         <a href="#hero" class="logo-emblem" aria-label="pidgeon home">
-            <span class="logo-circle">p</span>
+            <img src="assets/pidgeon-logo.png" alt="pidgeon. logo" class="logo-mark">
         </a>
         <div class="nav-right">
             <ul class="nav-links">
@@ -54,7 +55,7 @@
 
                     <div class="hero-arch-wrap">
                         <div class="hero-arch">
-                            <img src="assets/images/Graphics/pidgeons/beanie-pidge.png" alt="pidgeon studio mascot">
+                            <img src="assets/hero-portrait.jpg" alt="Josiah (pidgeon) portrait">
                             <span class="hero-arch-tag">Est. North Carolina</span>
                         </div>
                     </div>
@@ -77,7 +78,9 @@
                 <a href="work.html" class="client-mark client-mark--serif">Flores-De-Less</a>
                 <a href="work.html" class="client-mark client-mark--caps">God Men</a>
                 <a href="work.html" class="client-mark client-mark--stacked">Cars &amp;<br>Clouds</a>
-                <a href="work.html" class="client-mark client-mark--mono">Ink Fusion</a>
+                <a href="work.html" class="client-mark client-mark--pidgeon" aria-label="pidgeon.">
+                    <img src="assets/images/Logo Designs/pidgeon-co-final-logo.png" alt="pidgeon.">
+                </a>
             </div>
         </section>
 
@@ -91,26 +94,74 @@
 
         <!-- TILTED WORK STRIP -->
         <section class="tilted-showcase" aria-label="Selected portfolio highlights">
-            <div class="tilted-track">
-                <div class="tilted-card" data-lightbox-src="assets/images/Advertising/god-men-mrc-poster.png">
-                    <img src="assets/images/Advertising/god-men-mrc-poster.png" alt="God Men MRC Championship Poster" loading="lazy">
-                    <span class="tilted-card-label">God Men — MRC Championship</span>
-                </div>
-                <div class="tilted-card tilted-card--contain tilted-card--dark" data-lightbox-src="assets/images/Brand Identity/dinner-time-logo-transparent.png">
-                    <img src="assets/images/Brand Identity/dinner-time-logo-transparent.png" alt="Dinner Time Brand Identity Crest" loading="lazy">
-                    <span class="tilted-card-label">Dinner Time — Brand Identity</span>
-                </div>
-                <div class="tilted-card" data-lightbox-src="assets/images/Advertising/camping-menu.png">
-                    <img src="assets/images/Advertising/camping-menu.png" alt="Morrow Mountain Camping Menu" loading="lazy">
-                    <span class="tilted-card-label">Morrow Mountain — Editorial Menu</span>
-                </div>
-                <div class="tilted-card tilted-card--contain tilted-card--light" data-lightbox-src="assets/images/Logo Designs/flores-de-less-logo.png">
-                    <img src="assets/images/Logo Designs/flores-de-less-logo.png" alt="Flores-De-Less Logo Crest" loading="lazy">
-                    <span class="tilted-card-label">Flores-De-Less — Crest Mark</span>
-                </div>
-                <div class="tilted-card tilted-card--contain tilted-card--dark" data-lightbox-src="assets/images/Graphics/pidgeons/honey-pidgeon.png">
-                    <img src="assets/images/Graphics/pidgeons/honey-pidgeon.png" alt="pidgeon Mascot Series" loading="lazy">
-                    <span class="tilted-card-label">pidgeon. — Mascot Series</span>
+            <div class="tilted-stage">
+                <div class="tilted-track">
+                    <div class="tilted-group">
+                        <div class="tilted-card" data-lightbox-src="assets/images/Advertising/god-men-mrc-poster.png">
+                            <img src="assets/images/Advertising/god-men-mrc-poster.png" alt="God Men MRC Championship Poster" loading="lazy">
+                            <span class="tilted-card-label">God Men — MRC Championship</span>
+                        </div>
+                        <div class="tilted-card tilted-card--contain tilted-card--dark" data-lightbox-src="assets/images/Brand Identity/dinner-time-logo-transparent.png">
+                            <img src="assets/images/Brand Identity/dinner-time-logo-transparent.png" alt="Dinner Time Brand Identity Crest" loading="lazy">
+                            <span class="tilted-card-label">Dinner Time — Brand Identity</span>
+                        </div>
+                        <div class="tilted-card" data-lightbox-src="assets/images/Advertising/camping-menu.png">
+                            <img src="assets/images/Advertising/camping-menu.png" alt="Morrow Mountain Camping Menu" loading="lazy">
+                            <span class="tilted-card-label">Morrow Mountain — Editorial Menu</span>
+                        </div>
+                        <div class="tilted-card tilted-card--contain tilted-card--light" data-lightbox-src="assets/images/Logo Designs/flores-de-less-logo.png">
+                            <img src="assets/images/Logo Designs/flores-de-less-logo.png" alt="Flores-De-Less Logo Crest" loading="lazy">
+                            <span class="tilted-card-label">Flores-De-Less — Crest Mark</span>
+                        </div>
+                        <div class="tilted-card tilted-card--contain tilted-card--dark" data-lightbox-src="assets/images/Graphics/pidgeons/honey-pidgeon.png">
+                            <img src="assets/images/Graphics/pidgeons/honey-pidgeon.png" alt="pidgeon Mascot Series" loading="lazy">
+                            <span class="tilted-card-label">pidgeon. — Mascot Series</span>
+                        </div>
+                    </div>
+                    <div class="tilted-group" aria-hidden="true">
+                        <div class="tilted-card" data-lightbox-src="assets/images/Advertising/god-men-mrc-poster.png">
+                            <img src="assets/images/Advertising/god-men-mrc-poster.png" alt="God Men MRC Championship Poster" loading="lazy">
+                            <span class="tilted-card-label">God Men — MRC Championship</span>
+                        </div>
+                        <div class="tilted-card tilted-card--contain tilted-card--dark" data-lightbox-src="assets/images/Brand Identity/dinner-time-logo-transparent.png">
+                            <img src="assets/images/Brand Identity/dinner-time-logo-transparent.png" alt="Dinner Time Brand Identity Crest" loading="lazy">
+                            <span class="tilted-card-label">Dinner Time — Brand Identity</span>
+                        </div>
+                        <div class="tilted-card" data-lightbox-src="assets/images/Advertising/camping-menu.png">
+                            <img src="assets/images/Advertising/camping-menu.png" alt="Morrow Mountain Camping Menu" loading="lazy">
+                            <span class="tilted-card-label">Morrow Mountain — Editorial Menu</span>
+                        </div>
+                        <div class="tilted-card tilted-card--contain tilted-card--light" data-lightbox-src="assets/images/Logo Designs/flores-de-less-logo.png">
+                            <img src="assets/images/Logo Designs/flores-de-less-logo.png" alt="Flores-De-Less Logo Crest" loading="lazy">
+                            <span class="tilted-card-label">Flores-De-Less — Crest Mark</span>
+                        </div>
+                        <div class="tilted-card tilted-card--contain tilted-card--dark" data-lightbox-src="assets/images/Graphics/pidgeons/honey-pidgeon.png">
+                            <img src="assets/images/Graphics/pidgeons/honey-pidgeon.png" alt="pidgeon Mascot Series" loading="lazy">
+                            <span class="tilted-card-label">pidgeon. — Mascot Series</span>
+                        </div>
+                    </div>
+                    <div class="tilted-group" aria-hidden="true">
+                        <div class="tilted-card" data-lightbox-src="assets/images/Advertising/god-men-mrc-poster.png">
+                            <img src="assets/images/Advertising/god-men-mrc-poster.png" alt="God Men MRC Championship Poster" loading="lazy">
+                            <span class="tilted-card-label">God Men — MRC Championship</span>
+                        </div>
+                        <div class="tilted-card tilted-card--contain tilted-card--dark" data-lightbox-src="assets/images/Brand Identity/dinner-time-logo-transparent.png">
+                            <img src="assets/images/Brand Identity/dinner-time-logo-transparent.png" alt="Dinner Time Brand Identity Crest" loading="lazy">
+                            <span class="tilted-card-label">Dinner Time — Brand Identity</span>
+                        </div>
+                        <div class="tilted-card" data-lightbox-src="assets/images/Advertising/camping-menu.png">
+                            <img src="assets/images/Advertising/camping-menu.png" alt="Morrow Mountain Camping Menu" loading="lazy">
+                            <span class="tilted-card-label">Morrow Mountain — Editorial Menu</span>
+                        </div>
+                        <div class="tilted-card tilted-card--contain tilted-card--light" data-lightbox-src="assets/images/Logo Designs/flores-de-less-logo.png">
+                            <img src="assets/images/Logo Designs/flores-de-less-logo.png" alt="Flores-De-Less Logo Crest" loading="lazy">
+                            <span class="tilted-card-label">Flores-De-Less — Crest Mark</span>
+                        </div>
+                        <div class="tilted-card tilted-card--contain tilted-card--dark" data-lightbox-src="assets/images/Graphics/pidgeons/honey-pidgeon.png">
+                            <img src="assets/images/Graphics/pidgeons/honey-pidgeon.png" alt="pidgeon Mascot Series" loading="lazy">
+                            <span class="tilted-card-label">pidgeon. — Mascot Series</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -160,7 +211,7 @@
                 <article class="service-card fade-in" style="--d: 0.19s">
                     <div>
                         <div class="service-thumb service-thumb--contain">
-                            <img src="assets/images/Graphics/team-talk-typography.jpg" alt="Custom graphics and UI example" loading="lazy">
+                            <img src="assets/custom-service-banner.png" alt="God Men custom campaign banner" loading="lazy">
                         </div>
                         <div class="service-body">
                             <div class="service-top-meta">
@@ -199,7 +250,7 @@
                     </p>
                 </div>
                 <div class="about-media">
-                    <img src="assets/images/Graphics/pidgeons/honey-pidgeon.png" alt="pidgeon custom mascot illustration" loading="lazy">
+                    <img src="assets/justapidgeon-one-pager.png" alt="justapidgeon one pager portfolio" loading="lazy">
                 </div>
             </div>
         </section>
@@ -236,7 +287,7 @@
         <div class="footer-inner">
             <div class="footer-brand">
                 <a href="#hero" class="logo-emblem" aria-label="pidgeon top">
-                    <span class="logo-circle">p</span>
+                    <img src="assets/pidgeon-logo.png" alt="pidgeon. logo" class="logo-mark">
                 </a>
                 <p class="footer-blurb">
                     Turning ideas into simple, creative, and client-forward brand stories, identities, and visuals that endure. &copy; 2026 pidgeon.
