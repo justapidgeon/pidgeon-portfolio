@@ -6,23 +6,54 @@ const observer = new IntersectionObserver((entries, obs) => {
             obs.unobserve(entry.target);
         }
     });
-}, { threshold: 0.08 });
+}, { threshold: 0.01, rootMargin: '0px 0px 140px 0px' });
 
 // ---- NAVBAR SCROLL STATE ----
 const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 30);
-}, { passive: true });
+if (navbar) {
+    window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 30);
+    }, { passive: true });
+}
 
 // ---- MOBILE MENU ----
 const menuToggle = document.getElementById('menuToggle');
 const mobileMenu = document.getElementById('mobileMenu');
-menuToggle.addEventListener('click', () => {
-    mobileMenu.classList.toggle('open');
-});
-document.querySelectorAll('.mobile-link').forEach(link => {
-    link.addEventListener('click', () => mobileMenu.classList.remove('open'));
-});
+if (menuToggle && mobileMenu) {
+    menuToggle.addEventListener('click', () => {
+        mobileMenu.classList.toggle('open');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    });
+}
+
+// ---- CUSTOM CURSOR DOT ----
+const cursorDot = document.getElementById('cursorDot');
+if (cursorDot && window.matchMedia('(pointer: fine)').matches) {
+    let mouseX = -100;
+    let mouseY = -100;
+    let dotX = -100;
+    let dotY = -100;
+
+    document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+    }, { passive: true });
+
+    const animateDot = () => {
+        dotX += (mouseX - dotX) * 0.22;
+        dotY += (mouseY - dotY) * 0.22;
+        cursorDot.style.transform = `translate3d(${dotX - 8}px, ${dotY - 8}px, 0)`;
+        requestAnimationFrame(animateDot);
+    };
+    requestAnimationFrame(animateDot);
+
+    document.addEventListener('mouseover', (e) => {
+        const interactive = e.target.closest('a, button, .tilted-card, .showcase-item, .gallery-item, .contact-card');
+        cursorDot.classList.toggle('is-hovering', Boolean(interactive));
+    });
+}
 
 // ---- DISCORD COPY ----
 const discordCard = document.getElementById('discordCard');
@@ -56,19 +87,42 @@ const lightboxCounter = document.getElementById('lightboxCounter');
 let currentAlbum = [];
 let currentIndex = 0;
 
+const LIGHTBOX_LIGHT_PATTERNS = [
+    'ethernal-logo',
+    'westside-logo',
+    'flores-de-less-logo',
+    'my-bro-logo',
+    'dinner-time-logo-typeface',
+    'dinner-time-logo-rough-drafts',
+    'dinner-time-concept-drawing',
+    'dinner-time-draft-',
+];
+
+function syncLightboxBackdrop(src) {
+    const content = lightbox?.querySelector('.lightbox-content');
+    if (!content) return;
+    const lower = (src || '').toLowerCase();
+    const needsLight = LIGHTBOX_LIGHT_PATTERNS.some(p => lower.includes(p));
+    content.classList.toggle('is-light', needsLight);
+}
+
 function openLightbox(src) {
+    if (!lightbox || !lightboxImg) return;
     currentAlbum = [src];
     currentIndex = 0;
     lightboxImg.src = src;
+    syncLightboxBackdrop(src);
     lightbox.classList.remove('is-album');
     lightbox.classList.add('open');
     document.body.style.overflow = 'hidden';
 }
 
 function openLightboxAlbum(images, index = 0) {
+    if (!lightbox || !lightboxImg || !images.length) return;
     currentAlbum = images;
     currentIndex = index;
     lightboxImg.src = currentAlbum[currentIndex];
+    syncLightboxBackdrop(currentAlbum[currentIndex]);
     lightbox.classList.add('is-album', 'open');
     updateLightboxCounter();
     document.body.style.overflow = 'hidden';
@@ -84,6 +138,7 @@ function nextLightboxImage() {
     if (currentAlbum.length <= 1) return;
     currentIndex = (currentIndex + 1) % currentAlbum.length;
     lightboxImg.src = currentAlbum[currentIndex];
+    syncLightboxBackdrop(currentAlbum[currentIndex]);
     updateLightboxCounter();
 }
 
@@ -91,13 +146,18 @@ function prevLightboxImage() {
     if (currentAlbum.length <= 1) return;
     currentIndex = (currentIndex - 1 + currentAlbum.length) % currentAlbum.length;
     lightboxImg.src = currentAlbum[currentIndex];
+    syncLightboxBackdrop(currentAlbum[currentIndex]);
     updateLightboxCounter();
 }
 
 function closeLightbox() {
+    if (!lightbox) return;
     lightbox.classList.remove('open', 'is-album');
     document.body.style.overflow = '';
-    setTimeout(() => { lightboxImg.src = ''; currentAlbum = []; }, 300);
+    setTimeout(() => {
+        if (lightboxImg) lightboxImg.src = '';
+        currentAlbum = [];
+    }, 250);
 }
 
 if (lightbox) {
@@ -110,29 +170,29 @@ if (lightboxNext) lightboxNext.addEventListener('click', (e) => { e.stopPropagat
 if (lightboxPrev) lightboxPrev.addEventListener('click', (e) => { e.stopPropagation(); prevLightboxImage(); });
 
 document.addEventListener('keydown', (e) => {
-    if (!lightbox.classList.contains('open')) return;
+    if (!lightbox || !lightbox.classList.contains('open')) return;
     if (e.key === 'Escape') closeLightbox();
     if (e.key === 'ArrowRight') nextLightboxImage();
     if (e.key === 'ArrowLeft') prevLightboxImage();
 });
 
-// ---- PORTFOLIO / AUTO-DISCOVERY ----
+// ---- PORTFOLIO CONFIG ----
 const REPO_OWNER = 'justapidgeon';
 const REPO_NAME = 'pidgeon-portfolio';
 const IMAGES_PATH = 'assets/images';
+const STORAGE_KEY = 'pidgeon_portfolio';
 
-// ---- FEATURED PROJECTS CONFIG ----
-// These are your big brand identity projects, displayed prominently at the top.
-// Add new projects here as you build more.
 const FEATURED_PROJECTS = [
     {
         id: 'dinner-time',
         title: 'Dinner Time',
         subtitle: 'Brand Identity System',
-        description: 'A complete brand identity deep-dive — including logo rough drafts, digital vector versions, wordmark, typography, custom monogram, character mascot sketches, color palette, and esports tournament banners.',
+        description: 'A complete brand identity deep-dive — including logo rough drafts, digital vector marks, wordmark, typography, custom monogram, mascot sketches, color palette, and tournament banners.',
         tags: ['Logo Design', 'Illustration', 'Brand Identity'],
-        cover: 'assets/images/Brand Identity/dinner-time-logo-transparent.png',
+        cover: 'assets/images/Brand Identity/dinner-time-closed-qualifiers-banner.png',
+        contain: false,
         imagePaths: [
+            'assets/images/Brand Identity/dinner-time-closed-qualifiers-banner.png',
             'assets/images/Brand Identity/dinner-time-logo-transparent.png',
             'assets/images/Brand Identity/dinner-time-logo-white.png',
             'assets/images/Brand Identity/dinner-time-logo-typeface.png',
@@ -142,17 +202,19 @@ const FEATURED_PROJECTS = [
             'assets/images/Brand Identity/dinner-time-draft-wordmark.png',
             'assets/images/Brand Identity/dinner-time-draft-monogram.png',
             'assets/images/Brand Identity/dinner-time-color-palette.png',
-            'assets/images/Brand Identity/dinner-time-closed-qualifiers-banner.png',
         ],
     },
     {
         id: 'god-men',
         title: 'God Men',
-        subtitle: 'Brand Identity & Advertising',
-        description: 'A robust, dark esports brand identity developed for an Apex Legends competitive team. Includes logo design iterations, custom signatures, schedule and ranking posters, and a comprehensive VS match day banner series.',
+        subtitle: 'Brand Identity & Esports Campaign',
+        description: 'A dark, aggressive esports identity built for a competitive roster — spanning crest iterations, custom signatures, schedule posters, championship key art, and a full VS match-day banner series.',
         tags: ['Logo Design', 'Advertising', 'Brand Identity'],
-        cover: 'assets/images/Brand Identity/god-men-logo-draft-3.png',
+        cover: 'assets/images/Brand Identity/god-men-closed-qualifiers-banner.png',
+        contain: false,
         imagePaths: [
+            'assets/images/Brand Identity/god-men-closed-qualifiers-banner.png',
+            'assets/images/Advertising/god-men-mrc-poster.png',
             'assets/images/Brand Identity/god-men-logo-draft-3.png',
             'assets/images/Brand Identity/god-men-logo-draft-1.png',
             'assets/images/Brand Identity/god-men-logo-draft-2.png',
@@ -161,9 +223,7 @@ const FEATURED_PROJECTS = [
             'assets/images/Brand Identity/god-men-artistic-logo.png',
             'assets/images/Brand Identity/god-men-signature-final.png',
             'assets/images/Brand Identity/godmen-signature-logo.png',
-            'assets/images/Brand Identity/god-men-closed-qualifiers-banner.png',
             'assets/images/Advertising/godmen-recruitment-poster.jpg',
-            'assets/images/Advertising/god-men-mrc-poster.png',
             'assets/images/Advertising/god-men-break-week-poster.png',
             'assets/images/Advertising/god-men-final-ranking-poster.png',
             'assets/images/Advertising/god-men-schedule-week-one-poster.png',
@@ -187,12 +247,26 @@ const FEATURED_PROJECTS = [
         ],
     },
     {
+        id: 'cars-and-clouds',
+        title: 'Cars & Clouds',
+        subtitle: 'Print & Brand Identity',
+        description: 'Tactile, minimalist print identity and double-sided business card layout on warm kraft stock.',
+        tags: ['Brand Identity', 'Print Design'],
+        cover: 'assets/images/Advertising/cars-and-clouds-business-card-front.png',
+        contain: false,
+        imagePaths: [
+            'assets/images/Advertising/cars-and-clouds-business-card-front.png',
+            'assets/images/Advertising/cars-and-clouds-business-card-back.png',
+        ],
+    },
+    {
         id: 'pidgeon-coffee',
         title: 'pidgeon Coffee',
         subtitle: 'Cafe Brand Identity',
-        description: 'A cozy, custom cafe branding project including alternative logo stamps, typographic designs, and concept sketches.',
+        description: 'A warm, cozy cafe branding project featuring custom crest stamps, wordmark lockups, and concept sketches.',
         tags: ['Logo Design', 'Branding', 'Typography'],
         cover: 'assets/images/Brand Identity/pidgeon-coffee-logo.png',
+        contain: true,
         imagePaths: [
             'assets/images/Brand Identity/pidgeon-coffee-logo.png',
             'assets/images/Brand Identity/pidgeon-coffee-type-logo.png',
@@ -202,24 +276,29 @@ const FEATURED_PROJECTS = [
         ],
     },
     {
-        id: 'cars-and-clouds',
-        title: 'Cars & Clouds',
-        subtitle: 'Brand Identity',
-        description: 'Clean, minimalist corporate stationery and business card identity, featuring double-sided layout designs.',
-        tags: ['Brand Identity', 'Print Design'],
-        cover: 'assets/images/Advertising/cars-and-clouds-business-card-front.png',
+        id: 'justapidgeon-portfolio',
+        title: 'justapidgeon Studio',
+        subtitle: 'Self-Promo Poster Series',
+        description: 'Self-promotional editorial poster series exploring layout grids, typography, and mascot framing.',
+        tags: ['Advertising', 'Poster Design', 'Typography'],
+        cover: 'assets/images/Advertising/justapidgeon-portfolio-poster.png',
+        contain: false,
         imagePaths: [
-            'assets/images/Advertising/cars-and-clouds-business-card-front.png',
-            'assets/images/Advertising/cars-and-clouds-business-card-back.png',
+            'assets/images/Advertising/justapidgeon-portfolio-poster.png',
+            'assets/images/Advertising/justapidgeon-portfolio-draft-one.png',
+            'assets/images/Advertising/justapidgeon-portfolio-draft-two.png',
+            'assets/images/Advertising/justapidgeon-portfolio-draft-three.png',
+            'assets/images/Advertising/justapidgeon-poster-draft.png',
         ],
     },
     {
         id: 'pidgeon-brand',
-        title: 'pidgeon.',
-        subtitle: 'Personal Mascot Series',
-        description: 'A massive personal mascot illustration system. Features the core pidgeon character redesigned into sixteen thematic outfits, seasonal characters, and pop-culture styles.',
+        title: 'pidgeon. Mascot System',
+        subtitle: 'Personal Character Series',
+        description: 'Sixteen thematic character variations of the core pidgeon mascot — spanning seasonal editions, pop-culture homages, and studio badges.',
         tags: ['Character Design', 'Branding', 'Illustration'],
         cover: 'assets/images/Graphics/pidgeons/honey-pidgeon.png',
+        contain: true,
         imagePaths: [
             'assets/images/Graphics/pidgeons/honey-pidgeon.png',
             'assets/images/Graphics/pidgeons/the-original.png',
@@ -239,27 +318,57 @@ const FEATURED_PROJECTS = [
             'assets/images/Graphics/pidgeons/admin-pidgeon.png',
         ],
     },
-    {
-        id: 'justapidgeon-portfolio',
-        title: 'justapidgeon Portfolio',
-        subtitle: 'Self-Promo Poster Series',
-        description: 'Self-promotional poster designs showcasing custom layout concepts, draft iterations, and typography.',
-        tags: ['Advertising', 'Poster Design', 'Typography'],
-        cover: 'assets/images/Advertising/justapidgeon-portfolio-poster.png',
-        imagePaths: [
-            'assets/images/Advertising/justapidgeon-portfolio-poster.png',
-            'assets/images/Advertising/justapidgeon-portfolio-draft-one.png',
-            'assets/images/Advertising/justapidgeon-portfolio-draft-two.png',
-            'assets/images/Advertising/justapidgeon-portfolio-draft-three.png',
-            'assets/images/Advertising/justapidgeon-poster-draft.png',
-        ],
-    },
 ];
 
-// Paths that belong to featured projects — excluded from the archive grid to avoid duplicates
 const FEATURED_PATHS = new Set(
     FEATURED_PROJECTS.flatMap(p => p.imagePaths.map(s => s.toLowerCase()))
 );
+
+const LOCAL_ARCHIVE_ITEMS = [
+    { title: 'Camping Menu', cat: 'Advertising', img: 'assets/images/Advertising/camping-menu.png' },
+    { title: 'MRC Closed Qualifiers', cat: 'Advertising', img: 'assets/images/Advertising/mrc-closed-qualifiers-poster.jpg' },
+    { title: 'Scrim Poster Game 1', cat: 'Advertising', img: 'assets/images/Advertising/scrim-poster-game-1.jpg' },
+    { title: 'Scrim Poster Game 2', cat: 'Advertising', img: 'assets/images/Advertising/scrim-poster-game-2.jpg' },
+    { title: 'Scrim Poster Game 3', cat: 'Advertising', img: 'assets/images/Advertising/scrim-poster-game-3.jpg' },
+    { title: 'Scrim Poster Game 4', cat: 'Advertising', img: 'assets/images/Advertising/scrim-poster-game-4.jpg' },
+    { title: 'Scrim Poster Game 5', cat: 'Advertising', img: 'assets/images/Advertising/scrim-poster-game-5.jpg' },
+    { title: 'Scrim Poster Game 6', cat: 'Advertising', img: 'assets/images/Advertising/scrim-poster-game-6.jpg' },
+    { title: 'Scrim Poster Game 7', cat: 'Advertising', img: 'assets/images/Advertising/scrim-poster-game-7.jpg' },
+    { title: 'Scrim Poster Game 8', cat: 'Advertising', img: 'assets/images/Advertising/scrim-poster-game-8.png' },
+    { title: 'Flores-De-Less Logo', cat: 'Logo Design', img: 'assets/images/Logo Designs/flores-de-less-logo.png' },
+    { title: 'Heavens Fall Logo', cat: 'Logo Design', img: 'assets/images/Logo Designs/heavens-fall-logo.png' },
+    { title: 'Ink Fusion Logo', cat: 'Logo Design', img: 'assets/images/Logo Designs/ink-fusion-logo.jpg' },
+    { title: 'Ethernal Logo', cat: 'Logo Design', img: 'assets/images/Logo Designs/ethernal-logo.png' },
+    { title: 'Fallen Knights Logo', cat: 'Logo Design', img: 'assets/images/Logo Designs/fallen-knights-logo.png' },
+    { title: 'Jeff Logo', cat: 'Logo Design', img: 'assets/images/Logo Designs/jeff-logo.png' },
+    { title: 'MyBro Logo', cat: 'Logo Design', img: 'assets/images/Logo Designs/my-bro-logo.png' },
+    { title: 'Phreaky Phridays Logo', cat: 'Logo Design', img: 'assets/images/Logo Designs/phreaky-phridays-logo.png' },
+    { title: 'Spread The Word Logo', cat: 'Logo Design', img: 'assets/images/Logo Designs/spread-the-word-logo.png' },
+    { title: 'Westside Logo', cat: 'Logo Design', img: 'assets/images/Logo Designs/westside-logo.png' },
+    { title: 'LanceArt Logo Dark', cat: 'Logo Design', img: 'assets/images/Logo Designs/lanceart-logo-dark.png' },
+    { title: 'LanceArt Logo Light', cat: 'Logo Design', img: 'assets/images/Logo Designs/lanceart-logo-light.png' },
+    { title: 'Phi Pi Logo 1', cat: 'Logo Design', img: 'assets/images/Logo Designs/phi-pi-logo-1.png' },
+    { title: 'Phi Pi Logo 2', cat: 'Logo Design', img: 'assets/images/Logo Designs/phi-pi-logo-2.png' },
+    { title: 'Phi Pi Logo 3', cat: 'Logo Design', img: 'assets/images/Logo Designs/phi-pi-logo-3.png' },
+    { title: 'Team Talk Typography', cat: 'Graphic', img: 'assets/images/Graphics/team-talk-typography.jpg' },
+    { title: 'Cutesy Coffee', cat: 'Graphic', img: 'assets/images/Graphics/cutesy-coffee.png' },
+    { title: 'Twitch Friend', cat: 'Graphic', img: 'assets/images/Graphics/twitch-friend.png' },
+    { title: 'Americano', cat: 'Graphic', img: 'assets/images/Graphics/americano.png' },
+    { title: 'Cappuccino', cat: 'Graphic', img: 'assets/images/Graphics/cappuccino.png' },
+    { title: 'Cold Brew', cat: 'Graphic', img: 'assets/images/Graphics/cold-brew.png' },
+    { title: 'Espresso', cat: 'Graphic', img: 'assets/images/Graphics/espresso.png' },
+    { title: 'Flat White', cat: 'Graphic', img: 'assets/images/Graphics/flat-white.png' },
+    { title: 'Iced Latte', cat: 'Graphic', img: 'assets/images/Graphics/iced-latte.png' },
+    { title: 'Latte', cat: 'Graphic', img: 'assets/images/Graphics/latte.png' },
+    { title: 'Macchiato', cat: 'Graphic', img: 'assets/images/Graphics/macchiato.png' },
+    { title: 'Matcha', cat: 'Graphic', img: 'assets/images/Graphics/matcha.png' },
+    { title: 'Mocha', cat: 'Graphic', img: 'assets/images/Graphics/mocha.png' },
+    { title: 'Cyclops Line Art', cat: 'Graphic', img: 'assets/images/Graphics/cyclops-line-art.png' },
+    { title: 'Deadpool Banner Line Art', cat: 'Graphic', img: 'assets/images/Graphics/deadpool-banner-line-art.png' },
+    { title: 'Deadpool Line Art', cat: 'Graphic', img: 'assets/images/Graphics/deadpool-line-art.png' },
+    { title: 'Gambit And Rogue Line Art', cat: 'Graphic', img: 'assets/images/Graphics/gambit-and-rogue-line-art.png' },
+    { title: 'Invisible Woman Line Art', cat: 'Graphic', img: 'assets/images/Graphics/invisible-woman-line-art.png' },
+];
 
 let allPortfolioItems = [];
 
@@ -277,10 +386,10 @@ async function fetchGitHubImages() {
             const items = await fetchFolderRecursive(`${IMAGES_PATH}/${cat.path}`, cat.name);
             results = results.concat(items);
         }
-        return results;
+        return results.length > 0 ? results : LOCAL_ARCHIVE_ITEMS;
     } catch (e) {
-        console.warn('Auto-discovery failed. Using fallback.', e);
-        return getFallbackItems();
+        console.warn('Auto-discovery failed. Using local manifest.', e);
+        return LOCAL_ARCHIVE_ITEMS;
     }
 }
 
@@ -311,44 +420,43 @@ async function fetchFolderRecursive(path, categoryName) {
 }
 
 function formatTitle(filename) {
-    let title = filename.split('.')[0].replace(/[-_]/g, ' ');
+    const title = filename.split('.')[0].replace(/[-_]/g, ' ');
     return title.replace(/\b\w/g, c => c.toUpperCase());
 }
 
-function getFallbackItems() {
-    return [
-        { title: 'Camping Menu', cat: 'Advertising', img: 'assets/images/Advertising/camping-menu.png' },
-        { title: 'MRC Closed Qualifiers', cat: 'Advertising', img: 'assets/images/Advertising/mrc-closed-qualifiers-poster.jpg' },
-        { title: 'Ink Fusion Logo', cat: 'Logo Design', img: 'assets/images/Logo Designs/ink-fusion-logo.jpg' },
-        { title: 'MyBro Branding', cat: 'Logo Design', img: 'assets/images/Logo Designs/my-bro-logo.png' },
-        { title: 'Heavens Fall Logo', cat: 'Logo Design', img: 'assets/images/Logo Designs/heavens-fall-logo.png' },
-        { title: 'Twitch Friend', cat: 'Graphic', img: 'assets/images/Graphics/twitch-friend.png' },
-        { title: 'Team Talk Typography', cat: 'Graphic', img: 'assets/images/Graphics/team-talk-typography.jpg' },
-    ];
+function getLocalAdminItems() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return Array.isArray(saved) ? saved : [];
+    } catch {
+        return [];
+    }
 }
 
 async function loadPortfolio() {
     const gallery = document.getElementById('gallery');
     const featuredContainer = document.getElementById('featuredProjects');
-    if (!gallery) return;
 
-    // 1. Render Featured Projects immediately (no async needed — paths are configured)
     if (featuredContainer) {
         renderFeaturedProjects(featuredContainer);
     }
 
-    // 2. Fetch archive items from GitHub
-    const rawItems = await fetchGitHubImages();
+    if (!gallery) return;
 
-    // 3. Filter out items that belong to featured projects
-    const archiveItems = rawItems.filter(item => {
-        return !FEATURED_PATHS.has(item.img.toLowerCase());
+    const rawItems = await fetchGitHubImages();
+    const adminItems = getLocalAdminItems();
+
+    const mergedMap = new Map();
+    [...LOCAL_ARCHIVE_ITEMS, ...rawItems, ...adminItems].forEach(item => {
+        if (!item || !item.img) return;
+        const key = item.img.toLowerCase();
+        if (!FEATURED_PATHS.has(key) && !mergedMap.has(key)) {
+            mergedMap.set(key, item);
+        }
     });
 
-    // 4. Group remaining archive items
-    allPortfolioItems = groupArchiveItems(archiveItems);
+    allPortfolioItems = groupArchiveItems(Array.from(mergedMap.values()));
 
-    // 5. Setup filter listeners + render archive
     setupFilters();
     renderGallery('all');
 }
@@ -356,43 +464,28 @@ async function loadPortfolio() {
 function renderFeaturedProjects(container) {
     container.innerHTML = '';
     FEATURED_PROJECTS.forEach((project, i) => {
-        const isReversed = i % 2 !== 0;
-        const el = document.createElement('div');
-        el.className = `featured-row fade-in${isReversed ? ' featured-row--reversed' : ''}`;
-        el.style.setProperty('--d', (i * 0.12) + 's');
+        const el = document.createElement('article');
+        el.className = i === 0 ? 'showcase-item fade-in visible' : 'showcase-item fade-in';
+        el.style.setProperty('--d', Math.min(i * 0.06, 0.24) + 's');
 
-        const tagsHTML = project.tags.map(t => `<span class="featured-tag">${t}</span>`).join('');
+        const tagsHTML = project.tags.map(t => `<span class="showcase-tag">${t}</span>`).join('');
         const countLabel = project.imagePaths.length > 1
-            ? `${project.imagePaths.length} assets`
-            : '1 asset';
+            ? `${project.imagePaths.length} Assets`
+            : '1 Asset';
 
         el.innerHTML = `
-            <div class="featured-img-wrap">
+            <div class="showcase-frame${project.contain ? ' showcase-frame--contain' : ''}">
                 <img src="${project.cover}" alt="${project.title}" loading="lazy">
-                <div class="featured-img-count">${countLabel}</div>
+                <span class="showcase-count">${countLabel}</span>
             </div>
-            <div class="featured-info">
-                <div class="featured-meta">
-                    <span class="featured-index">0${i + 1}</span>
-                    <span class="featured-subtitle">${project.subtitle}</span>
-                </div>
-                <h2 class="featured-title">${project.title}</h2>
-                <p class="featured-desc">${project.description}</p>
-                <div class="featured-tags">${tagsHTML}</div>
-                <button class="btn btn-primary featured-btn" data-project-id="${project.id}">
-                    View Project &nbsp;→
-                </button>
+            <div class="showcase-meta">
+                <h2 class="showcase-title">${project.title}</h2>
+                <p class="showcase-sub">${project.description}</p>
+                <div class="showcase-tags">${tagsHTML}</div>
             </div>
         `;
 
-        const btn = el.querySelector('.featured-btn');
-        btn.addEventListener('click', () => {
-            openLightboxAlbum(project.imagePaths, 0);
-        });
-
-        // Clicking the image also opens the lightbox
-        const imgWrap = el.querySelector('.featured-img-wrap');
-        imgWrap.addEventListener('click', () => {
+        el.addEventListener('click', () => {
             openLightboxAlbum(project.imagePaths, 0);
         });
 
@@ -402,7 +495,6 @@ function renderFeaturedProjects(container) {
 }
 
 function groupArchiveItems(items) {
-    // Only group remaining items not handled by featured projects
     const grouped = [];
     const albums = {
         'Scrim Posters': { cat: 'Advertising', items: [] },
@@ -460,12 +552,36 @@ function setupFilters() {
         btn.addEventListener('click', () => {
             filterBtns.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-            renderGallery(btn.dataset.filter);
+            renderGallery(btn.dataset.filter, true);
         });
     });
 }
 
-function renderGallery(filter) {
+function getGalleryWrapClass(imgPath) {
+    const lower = (imgPath || '').toLowerCase();
+    if (lower.includes('ethernal-logo')) {
+        return 'gallery-img-wrap gallery-img-wrap--contain gallery-img-wrap--light';
+    }
+    if (
+        lower.includes('westside-logo') ||
+        lower.includes('flores-de-less-logo') ||
+        lower.includes('my-bro-logo')
+    ) {
+        return 'gallery-img-wrap gallery-img-wrap--contain gallery-img-wrap--light';
+    }
+    if (
+        lower.includes('heavens-fall-logo') ||
+        lower.includes('spread-the-word-logo') ||
+        lower.includes('lanceart-logo') ||
+        lower.includes('phi-pi-logo') ||
+        lower.includes('fallen-knights-logo')
+    ) {
+        return 'gallery-img-wrap gallery-img-wrap--contain gallery-img-wrap--dark';
+    }
+    return 'gallery-img-wrap';
+}
+
+function renderGallery(filter, immediate = false) {
     const gallery = document.getElementById('gallery');
     if (!gallery) return;
 
@@ -476,17 +592,18 @@ function renderGallery(filter) {
         : allPortfolioItems.filter(item => item.cat === filter);
 
     if (filteredItems.length === 0) {
-        gallery.innerHTML = `<p class="section-sub" style="grid-column: 1/-1; text-align: center; padding: 4rem 0;">No items found in this category.</p>`;
+        gallery.innerHTML = `<p class="work-hero-sub" style="padding: 3rem 0;">No items found in this category.</p>`;
         return;
     }
 
     filteredItems.forEach((item, i) => {
         const el = document.createElement('div');
-        el.className = 'gallery-item fade-in';
+        el.className = immediate ? 'gallery-item fade-in visible' : 'gallery-item fade-in';
         if (item.isAlbum) el.classList.add('is-album');
-        el.style.setProperty('--d', (i * 0.05) + 's');
+        el.style.setProperty('--d', Math.min(i * 0.03, 0.25) + 's');
+        const wrapClass = getGalleryWrapClass(item.img);
         el.innerHTML = `
-            <div class="gallery-img-wrap">
+            <div class="${wrapClass}">
                 <img src="${item.img}" alt="${item.title}" loading="lazy">
                 ${item.isAlbum ? `<div class="album-badge">${item.images.length} Items</div>` : ''}
             </div>
@@ -503,13 +620,37 @@ function renderGallery(filter) {
             }
         });
         gallery.appendChild(el);
-        observer.observe(el);
+        if (!immediate) {
+            observer.observe(el);
+        }
     });
 }
 
+// ---- TILTED STRIP LIGHTBOX ----
+function setupTiltedShowcase() {
+    const cards = document.querySelectorAll('.tilted-card[data-lightbox-src]');
+    cards.forEach(card => {
+        card.addEventListener('click', () => {
+            const src = card.getAttribute('data-lightbox-src');
+            if (!src) return;
+            const matchedProject = FEATURED_PROJECTS.find(p =>
+                p.imagePaths.some(path => path.toLowerCase() === src.toLowerCase())
+            );
+            if (matchedProject) {
+                const startIndex = matchedProject.imagePaths.findIndex(
+                    path => path.toLowerCase() === src.toLowerCase()
+                );
+                openLightboxAlbum(matchedProject.imagePaths, Math.max(0, startIndex));
+            } else {
+                openLightbox(src);
+            }
+        });
+    });
+}
 
 // ---- INIT ----
 document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    setupTiltedShowcase();
     loadPortfolio();
 });

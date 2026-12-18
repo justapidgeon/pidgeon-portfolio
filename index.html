@@ -3,127 +3,255 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>pidgeon — Visual Designer</title>
-    <meta name="description" content="Freelance Visual, Graphic and UI Designer — open for commissions. Let's build something together.">
-    <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Instrument+Serif:ital,wght@0,400;1,400&family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@900&display=swap" rel="stylesheet">
+    <title>pidgeon — Visual &amp; Brand Design Studio</title>
+    <meta name="description" content="Freelance Visual, Graphic and UI Designer based in North Carolina — logo design, brand identity systems, and custom graphics.">
+    <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Instrument+Serif:ital,wght@0,400;1,400&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div class="noise"></div>
-    <div class="bg-grain"></div>
+    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
 
     <!-- NAVBAR -->
     <nav class="navbar" id="navbar">
-        <a href="#hero" class="logo">pidgeon.</a>
-        <ul class="nav-links">
-            <li><a href="work.html">Work</a></li>
-            <li><a href="#commission">Commissions</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
+        <a href="#hero" class="logo-emblem" aria-label="pidgeon home">
+            <span class="logo-circle">p</span>
+        </a>
+        <div class="nav-right">
+            <ul class="nav-links">
+                <li><a href="work.html">Our Work</a></li>
+                <li><a href="#about">About Me</a></li>
+                <li><a href="#commission">Commissions</a></li>
+                <li><a href="work.html#archive">Archive</a></li>
+            </ul>
+            <a href="#contact" class="nav-cta">Contact Me</a>
+        </div>
         <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
             <span></span><span></span><span></span>
         </button>
     </nav>
     <div class="mobile-menu" id="mobileMenu">
-        <a href="work.html" class="mobile-link">Work</a>
+        <a href="work.html" class="mobile-link">Our Work</a>
+        <a href="#about" class="mobile-link">About Me</a>
         <a href="#commission" class="mobile-link">Commissions</a>
-        <a href="#contact" class="mobile-link">Contact</a>
+        <a href="#contact" class="mobile-link">Contact Me</a>
     </div>
 
     <main>
         <!-- HERO -->
         <section id="hero" class="hero">
-            <div class="hero-text fade-in">
-                <span class="hero-pre">Freelance Visual / Graphic / UI Designer</span>
-                <h1 class="hero-title">Design that<br><span class="italic">speaks for itself.</span></h1>
-                <p class="hero-sub">I create identities, interfaces, and visuals that are built to be remembered.</p>
-                <div class="hero-btns">
-                    <a href="work.html" class="btn btn-primary">View My Work</a>
-                    <a href="#contact" class="btn btn-secondary">Start a Project</a>
+            <div class="hero-inner fade-in">
+                <p class="hero-eyebrow">pidgeon Design Studio</p>
+                <h1 class="hero-display">Visual Design Studio</h1>
+
+                <div class="hero-stage">
+                    <div class="hero-flank-left">
+                        <p class="hero-copy">
+                            pidgeon. is a North Carolina freelance visual, graphic, and UI studio crafting best-in-class logo design and brand identity.
+                        </p>
+                    </div>
+
+                    <div class="hero-arch-wrap">
+                        <div class="hero-arch">
+                            <img src="assets/images/Graphics/pidgeons/beanie-pidge.png" alt="pidgeon studio mascot">
+                            <span class="hero-arch-tag">Est. North Carolina</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-flank-right">
+                        <p class="hero-copy">
+                            I turn raw ideas into simple, creative, and client-forward visual experiences that are built to be remembered.
+                        </p>
+                        <a href="#contact" class="btn btn-primary">Let's Talk</a>
+                    </div>
                 </div>
             </div>
         </section>
 
-
-
-        <!-- COMMISSIONS -->
-        <section id="commission" class="commission">
-            <div class="section-header fade-in">
-                <h2 class="section-title">Commissions</h2>
-                <p class="section-sub">Currently open — reach out to discuss your project</p>
+        <!-- CLIENTS / BRANDS -->
+        <section class="clients-section">
+            <h2 class="editorial-heading fade-in">Teams &amp; brands we've built for</h2>
+            <div class="clients-row fade-in" style="--d: 0.08s">
+                <a href="work.html" class="client-mark client-mark--bold">Dinner Time</a>
+                <a href="work.html" class="client-mark client-mark--serif">Flores-De-Less</a>
+                <a href="work.html" class="client-mark client-mark--caps">God Men</a>
+                <a href="work.html" class="client-mark client-mark--stacked">Cars &amp;<br>Clouds</a>
+                <a href="work.html" class="client-mark client-mark--mono">Ink Fusion</a>
             </div>
-            <div class="tiers fade-in">
-                <div class="tier">
-                    <div class="tier-top">
-                        <h3>Starter</h3>
-                        <p>Logo or icon design with two revision rounds.</p>
-                    </div>
-                    <div class="tier-bottom">
-                        <span class="price">from $25</span>
-                        <a href="#contact" class="btn btn-outline btn-sm">Inquire</a>
-                    </div>
+        </section>
+
+        <!-- WORK MARQUEE -->
+        <div class="work-ticker" aria-hidden="true">
+            <div class="ticker-track">
+                <span class="ticker-item">// OUR WORK // OUR WORK // OUR WORK // OUR WORK // OUR WORK // OUR WORK </span>
+                <span class="ticker-item">// OUR WORK // OUR WORK // OUR WORK // OUR WORK // OUR WORK // OUR WORK </span>
+            </div>
+        </div>
+
+        <!-- TILTED WORK STRIP -->
+        <section class="tilted-showcase" aria-label="Selected portfolio highlights">
+            <div class="tilted-track">
+                <div class="tilted-card" data-lightbox-src="assets/images/Advertising/god-men-mrc-poster.png">
+                    <img src="assets/images/Advertising/god-men-mrc-poster.png" alt="God Men MRC Championship Poster" loading="lazy">
+                    <span class="tilted-card-label">God Men — MRC Championship</span>
                 </div>
-                <div class="tier tier-featured">
-                    <div class="tier-badge">Most Popular</div>
-                    <div class="tier-top">
-                        <h3>Standard</h3>
-                        <p>Full brand identity — logo, color palette, and typography system.</p>
-                    </div>
-                    <div class="tier-bottom">
-                        <span class="price">from $75</span>
-                        <a href="#contact" class="btn btn-primary btn-sm">Inquire</a>
-                    </div>
+                <div class="tilted-card tilted-card--contain tilted-card--dark" data-lightbox-src="assets/images/Brand Identity/dinner-time-logo-transparent.png">
+                    <img src="assets/images/Brand Identity/dinner-time-logo-transparent.png" alt="Dinner Time Brand Identity Crest" loading="lazy">
+                    <span class="tilted-card-label">Dinner Time — Brand Identity</span>
                 </div>
-                <div class="tier">
-                    <div class="tier-top">
-                        <h3>Custom</h3>
-                        <p>UI design, illustration sets, or any complex project. Fully scoped together.</p>
-                    </div>
-                    <div class="tier-bottom">
-                        <span class="price">Let's talk</span>
-                        <a href="#contact" class="btn btn-outline btn-sm">Inquire</a>
-                    </div>
+                <div class="tilted-card" data-lightbox-src="assets/images/Advertising/camping-menu.png">
+                    <img src="assets/images/Advertising/camping-menu.png" alt="Morrow Mountain Camping Menu" loading="lazy">
+                    <span class="tilted-card-label">Morrow Mountain — Editorial Menu</span>
+                </div>
+                <div class="tilted-card tilted-card--contain tilted-card--light" data-lightbox-src="assets/images/Logo Designs/flores-de-less-logo.png">
+                    <img src="assets/images/Logo Designs/flores-de-less-logo.png" alt="Flores-De-Less Logo Crest" loading="lazy">
+                    <span class="tilted-card-label">Flores-De-Less — Crest Mark</span>
+                </div>
+                <div class="tilted-card tilted-card--contain tilted-card--dark" data-lightbox-src="assets/images/Graphics/pidgeons/honey-pidgeon.png">
+                    <img src="assets/images/Graphics/pidgeons/honey-pidgeon.png" alt="pidgeon Mascot Series" loading="lazy">
+                    <span class="tilted-card-label">pidgeon. — Mascot Series</span>
                 </div>
             </div>
-            <div class="venmo-block fade-in">
-                <p class="venmo-label">Payments accepted via Venmo</p>
+        </section>
+
+        <!-- HOW WE CAN HELP YOU / COMMISSIONS -->
+        <section id="commission" class="services-section">
+            <h2 class="editorial-heading fade-in">How I can help you</h2>
+
+            <div class="services-grid">
+                <article class="service-card fade-in" style="--d: 0.05s">
+                    <div>
+                        <div class="service-thumb service-thumb--contain">
+                            <img src="assets/images/Logo Designs/heavens-fall-logo.png" alt="Logo and icon design example" loading="lazy">
+                        </div>
+                        <div class="service-body">
+                            <div class="service-top-meta">
+                                <h3 class="service-title">Starter</h3>
+                                <span class="service-price">from $25</span>
+                            </div>
+                            <p class="service-desc">
+                                Custom logo or icon design with two revision rounds, crafted for clarity and versatility.
+                            </p>
+                        </div>
+                    </div>
+                    <a href="#contact" class="btn btn-dark service-btn">Inquire</a>
+                </article>
+
+                <article class="service-card service-card--featured fade-in" style="--d: 0.12s">
+                    <span class="service-badge">Most Popular</span>
+                    <div>
+                        <div class="service-thumb service-thumb--contain service-thumb--coffee">
+                            <img src="assets/images/Brand Identity/pidgeon-coffee-logo.png" alt="Brand identity system example" loading="lazy">
+                        </div>
+                        <div class="service-body">
+                            <div class="service-top-meta">
+                                <h3 class="service-title">Standard</h3>
+                                <span class="service-price">from $75</span>
+                            </div>
+                            <p class="service-desc">
+                                Full brand identity — primary logo, color palette, and typography system built for consistency.
+                            </p>
+                        </div>
+                    </div>
+                    <a href="#contact" class="btn btn-primary service-btn">Inquire</a>
+                </article>
+
+                <article class="service-card fade-in" style="--d: 0.19s">
+                    <div>
+                        <div class="service-thumb service-thumb--contain">
+                            <img src="assets/images/Graphics/team-talk-typography.jpg" alt="Custom graphics and UI example" loading="lazy">
+                        </div>
+                        <div class="service-body">
+                            <div class="service-top-meta">
+                                <h3 class="service-title">Custom</h3>
+                                <span class="service-price">Let's talk</span>
+                            </div>
+                            <p class="service-desc">
+                                UI design, illustration sets, esports banners, or full campaign kits — scoped together.
+                            </p>
+                        </div>
+                    </div>
+                    <a href="#contact" class="btn btn-dark service-btn">Start a Project</a>
+                </article>
+            </div>
+
+            <div class="venmo-strip fade-in">
+                <p class="venmo-text">Currently open for commissions &mdash; payments accepted via <strong>Venmo (@justapidgeon)</strong></p>
                 <a href="https://venmo.com/u/justapidgeon" target="_blank" rel="noopener noreferrer" id="venmo-btn" class="btn btn-venmo">Pay via Venmo &mdash; @justapidgeon</a>
             </div>
         </section>
 
-        <!-- CONTACT -->
-        <section id="contact" class="contact">
-            <div class="section-header fade-in">
-                <h2 class="section-title">Get in Touch</h2>
-                <p class="section-sub">Have a project in mind or a question? Reach out through any of the channels below.</p>
+        <!-- ABOUT ME -->
+        <section id="about" class="about-section">
+            <h2 class="editorial-heading fade-in">About me</h2>
+
+            <div class="about-card fade-in" style="--d: 0.08s">
+                <div class="about-copy">
+                    <p>
+                        I'm Josiah (pidgeon.), a Visual, Graphic, and UI Designer based in North Carolina specializing in logo design, hand-crafted mascots, brand identity, and campaign visuals.
+                    </p>
+                    <p>
+                        Whether building cohesive systems for competitive esports rosters like God Men and Dinner Time or crafting clean marks for emerging brands, every piece is designed to stand out with intention.
+                    </p>
+                    <p>
+                        My approach keeps things simple, creative, and client-forward—turning rough concepts into memorable visual stories that scale across web, print, and social.
+                    </p>
+                </div>
+                <div class="about-media">
+                    <img src="assets/images/Graphics/pidgeons/honey-pidgeon.png" alt="pidgeon custom mascot illustration" loading="lazy">
+                </div>
             </div>
-            <div class="contact-grid fade-in">
-                <a href="mailto:josiahflores343@gmail.com" class="contact-card">
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="contact-section">
+            <h2 class="editorial-heading fade-in">Get in touch</h2>
+            <div class="contact-grid">
+                <a href="mailto:josiahflores343@gmail.com" class="contact-card fade-in" style="--d: 0.04s">
                     <span class="contact-label">Email</span>
                     <span class="contact-value">josiahflores343@gmail.com</span>
                 </a>
-                <a href="tel:+17044538076" class="contact-card">
+                <a href="tel:+17044538076" class="contact-card fade-in" style="--d: 0.1s">
                     <span class="contact-label">Phone</span>
                     <span class="contact-value">(704) 453-8076</span>
                 </a>
-                <a href="#" class="contact-card discord" id="discordCard">
+                <a href="#" class="contact-card discord fade-in" id="discordCard" style="--d: 0.16s">
                     <span class="contact-label">Discord</span>
                     <span class="contact-value">artsypige</span>
                 </a>
+            </div>
+        </section>
+
+        <!-- BOTTOM CTA BANNER -->
+        <section class="cta-banner">
+            <div class="cta-banner-inner">
+                <h2 class="cta-banner-title">Let us maximise your brand's potential.</h2>
+                <a href="work.html" class="btn btn-primary">Find Out More</a>
             </div>
         </section>
     </main>
 
     <footer>
         <div class="footer-inner">
-            <a href="#hero" class="footer-logo">pidgeon.</a>
-            <p class="footer-copy">&copy; 2026 pidgeon. All rights reserved.</p>
-            <nav class="footer-nav">
-                <a href="work.html">Work</a>
-                <a href="#commission">Commissions</a>
-                <a href="#contact">Contact</a>
-            </nav>
+            <div class="footer-brand">
+                <a href="#hero" class="logo-emblem" aria-label="pidgeon top">
+                    <span class="logo-circle">p</span>
+                </a>
+                <p class="footer-blurb">
+                    Turning ideas into simple, creative, and client-forward brand stories, identities, and visuals that endure. &copy; 2026 pidgeon.
+                </p>
+            </div>
+            <div class="footer-right">
+                <a href="mailto:josiahflores343@gmail.com" class="footer-email">josiahflores343@gmail.com</a>
+                <nav class="footer-nav">
+                    <a href="#about">About</a>
+                    <a href="work.html">Our Work</a>
+                    <a href="#commission">Commissions</a>
+                    <a href="#contact">Contact</a>
+                    <a href="https://venmo.com/u/justapidgeon" target="_blank" rel="noopener noreferrer">Venmo</a>
+                </nav>
+            </div>
         </div>
     </footer>
 

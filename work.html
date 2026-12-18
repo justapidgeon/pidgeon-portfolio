@@ -3,84 +3,107 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Selected Work — pidgeon</title>
-    <meta name="description" content="A curated selection of visual design, graphic identity, and UI projects by pidgeon.">
-    <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Instrument+Serif:ital,wght@0,400;1,400&family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@900&display=swap" rel="stylesheet">
+    <title>Our Work — pidgeon</title>
+    <meta name="description" content="Crafted brand identities, logo design, graphics, and campaign visuals by pidgeon.">
+    <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Instrument+Serif:ital,wght@0,400;1,400&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div class="noise"></div>
-    <div class="bg-grain"></div>
+    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
 
     <!-- NAVBAR -->
     <nav class="navbar" id="navbar">
-        <a href="index.html" class="logo">pidgeon.</a>
-        <ul class="nav-links">
-            <li><a href="work.html" class="active">Work</a></li>
-            <li><a href="index.html#commission">Commissions</a></li>
-            <li><a href="index.html#contact">Contact</a></li>
-        </ul>
+        <a href="index.html" class="logo-emblem" aria-label="pidgeon home">
+            <span class="logo-circle">p</span>
+        </a>
+        <div class="nav-right">
+            <ul class="nav-links">
+                <li><a href="work.html" class="active">Our Work</a></li>
+                <li><a href="index.html#about">About Me</a></li>
+                <li><a href="index.html#commission">Commissions</a></li>
+                <li><a href="#archive">Archive</a></li>
+            </ul>
+            <a href="index.html#contact" class="nav-cta">Contact Me</a>
+        </div>
         <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
             <span></span><span></span><span></span>
         </button>
     </nav>
     <div class="mobile-menu" id="mobileMenu">
-        <a href="work.html" class="mobile-link">Work</a>
+        <a href="work.html" class="mobile-link">Our Work</a>
+        <a href="index.html#about" class="mobile-link">About Me</a>
         <a href="index.html#commission" class="mobile-link">Commissions</a>
-        <a href="index.html#contact" class="mobile-link">Contact</a>
+        <a href="index.html#contact" class="mobile-link">Contact Me</a>
     </div>
 
     <main>
         <!-- PAGE HEADER -->
-        <section id="work" class="work work-page-header">
-            <div class="section-header fade-in">
-                <a href="index.html" class="back-link">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-                    Back to Home
-                </a>
-                <h1 class="section-title">Selected Work</h1>
-                <p class="section-sub">Brand identities, graphics, and visual systems — designed with purpose.</p>
+        <section class="work-hero">
+            <div>
+                <h1 class="work-hero-title">Crafted Brand Identities</h1>
+                <p class="work-hero-sub">From branding and logo design, to illustration and esports campaigns.</p>
+            </div>
+        </section>
+
+        <!-- FEATURED EDITORIAL SHOWCASE -->
+        <section class="work-showcase" id="work">
+            <div class="featured-projects" id="featuredProjects">
+                <!-- Injected by app.js -->
             </div>
 
-            <!-- FEATURED PROJECTS (Brand Identities) -->
-            <div class="featured-projects fade-in" id="featuredProjects" style="--d: 0.1s">
-                <!-- Injected by JS -->
-            </div>
+            <!-- DESIGN ARCHIVE -->
+            <div class="archive-section" id="archive">
+                <div class="archive-header fade-in">
+                    <div>
+                        <span class="archive-label">Design Archive</span>
+                        <h2 class="archive-title">Logos, graphics &amp; posters</h2>
+                    </div>
 
-            <!-- ARCHIVE DIVIDER -->
-            <div class="archive-header fade-in" style="--d: 0.2s">
-                <div class="archive-header-inner">
-                    <span class="archive-label">Design Archive</span>
-                    <div class="archive-rule"></div>
+                    <div class="filter-container">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="Logo Design">Logo Design</button>
+                        <button class="filter-btn" data-filter="Graphic">Graphic</button>
+                        <button class="filter-btn" data-filter="Advertising">Advertising</button>
+                    </div>
                 </div>
-                <p class="archive-sub">All work — logos, graphics, and posters.</p>
-            </div>
 
-            <!-- FILTERS -->
-            <div class="filter-container fade-in" style="--d: 0.3s">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="Logo Design">Logo Design</button>
-                <button class="filter-btn" data-filter="Graphic">Graphic</button>
-                <button class="filter-btn" data-filter="Advertising">Advertising</button>
+                <div class="gallery" id="gallery">
+                    <!-- Items injected via app.js -->
+                </div>
             </div>
+        </section>
 
-            <!-- ARCHIVE GRID -->
-            <div class="gallery" id="gallery">
-                <!-- Items injected via JS -->
+        <!-- BOTTOM CTA BANNER -->
+        <section class="cta-banner">
+            <div class="cta-banner-inner">
+                <h2 class="cta-banner-title">Let us maximise your brand's potential.</h2>
+                <a href="index.html#contact" class="btn btn-primary">Let's Talk</a>
             </div>
         </section>
     </main>
 
     <footer>
         <div class="footer-inner">
-            <a href="index.html" class="footer-logo">pidgeon.</a>
-            <p class="footer-copy">&copy; 2026 pidgeon. All rights reserved.</p>
-            <nav class="footer-nav">
-                <a href="work.html">Work</a>
-                <a href="index.html#commission">Commissions</a>
-                <a href="index.html#contact">Contact</a>
-            </nav>
+            <div class="footer-brand">
+                <a href="index.html" class="logo-emblem" aria-label="pidgeon home">
+                    <span class="logo-circle">p</span>
+                </a>
+                <p class="footer-blurb">
+                    Turning ideas into simple, creative, and client-forward brand stories, identities, and visuals that endure. &copy; 2026 pidgeon.
+                </p>
+            </div>
+            <div class="footer-right">
+                <a href="mailto:josiahflores343@gmail.com" class="footer-email">josiahflores343@gmail.com</a>
+                <nav class="footer-nav">
+                    <a href="index.html#about">About</a>
+                    <a href="work.html">Our Work</a>
+                    <a href="index.html#commission">Commissions</a>
+                    <a href="index.html#contact">Contact</a>
+                    <a href="https://venmo.com/u/justapidgeon" target="_blank" rel="noopener noreferrer">Venmo</a>
+                </nav>
+            </div>
         </div>
     </footer>
 
