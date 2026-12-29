@@ -184,13 +184,32 @@ const STORAGE_KEY = 'pidgeon_portfolio';
 
 const FEATURED_PROJECTS = [
     {
+        id: 'esports-posters',
+        title: 'Esports Posters',
+        subtitle: 'Marvel Rivals Match-Day Series',
+        description: 'Match-result victory and defeat posters featuring player signatures and breakout character art for competitive Marvel Rivals matchups.',
+        tags: ['Advertising', 'Poster Design', 'Esports'],
+        cover: 'assets/esports-posters-panel.png',
+        contain: true,
+        light: true,
+        imagePaths: [
+            'assets/images/Advertising/esports-poster-rgv-vs-drt.jpg',
+            'assets/images/Advertising/esports-poster-wtb-vs-drt.png',
+            'assets/images/Advertising/esports-poster-lgx-vs-drt.png',
+            'assets/images/Advertising/esports-poster-ilr-vs-drt.png',
+            'assets/images/Advertising/esports-poster-ffg-vs-drt.png',
+            'assets/images/Advertising/esports-poster-rit-vs-drt.png',
+        ],
+    },
+    {
         id: 'dinner-time',
         title: 'Dinner Time',
         subtitle: 'Brand Identity System',
         description: 'A complete brand identity deep-dive — including logo rough drafts, digital vector marks, wordmark, typography, custom monogram, mascot sketches, color palette, and tournament banners.',
         tags: ['Logo Design', 'Illustration', 'Brand Identity'],
-        cover: 'assets/images/Brand Identity/dinner-time-closed-qualifiers-banner.png',
-        contain: false,
+        cover: 'assets/dinner-time-panel.png',
+        contain: true,
+        light: true,
         imagePaths: [
             'assets/images/Brand Identity/dinner-time-closed-qualifiers-banner.png',
             'assets/images/Brand Identity/dinner-time-logo-transparent.png',
@@ -202,6 +221,16 @@ const FEATURED_PROJECTS = [
             'assets/images/Brand Identity/dinner-time-draft-wordmark.png',
             'assets/images/Brand Identity/dinner-time-draft-monogram.png',
             'assets/images/Brand Identity/dinner-time-color-palette.png',
+            'assets/images/Advertising/dinner-time-season-10-final-ranking.jpg',
+            'assets/images/Advertising/dinner-time-closed-quals-poster.png',
+            'assets/images/Advertising/dinner-time-open-quals-poster.png',
+            'assets/images/Advertising/dinner-time-open-qualifiers-roster.png',
+            'assets/images/Advertising/dinner-time-closed-qualifiers-roster.jpg',
+            'assets/images/Advertising/dinner-time-final-score-03-01-iron-fist.jpg',
+            'assets/images/Advertising/dinner-time-win-03-01-daredevil.jpg',
+            'assets/images/Advertising/dinner-time-victory-1-3-wts.png',
+            'assets/images/Advertising/dinner-time-scrimmage-01-03-blue.jpg',
+            'assets/images/Advertising/dinner-time-scrimmage-01-03-score.png',
         ],
     },
     {
@@ -210,8 +239,9 @@ const FEATURED_PROJECTS = [
         subtitle: 'Brand Identity & Esports Campaign',
         description: 'A dark, aggressive esports identity built for a competitive roster — spanning crest iterations, custom signatures, schedule posters, championship key art, and a full VS match-day banner series.',
         tags: ['Logo Design', 'Advertising', 'Brand Identity'],
-        cover: 'assets/images/Brand Identity/god-men-closed-qualifiers-banner.png',
-        contain: false,
+        cover: 'assets/god-men-panel.png',
+        contain: true,
+        light: true,
         imagePaths: [
             'assets/images/Brand Identity/god-men-closed-qualifiers-banner.png',
             'assets/images/Advertising/god-men-mrc-poster.png',
@@ -252,8 +282,9 @@ const FEATURED_PROJECTS = [
         subtitle: 'Print & Brand Identity',
         description: 'Tactile, minimalist print identity and double-sided business card layout on warm kraft stock.',
         tags: ['Brand Identity', 'Print Design'],
-        cover: 'assets/images/Advertising/cars-and-clouds-business-card-front.png',
-        contain: false,
+        cover: 'assets/cars-and-clouds-panel.png',
+        contain: true,
+        light: true,
         imagePaths: [
             'assets/images/Advertising/cars-and-clouds-business-card-front.png',
             'assets/images/Advertising/cars-and-clouds-business-card-back.png',
@@ -265,8 +296,9 @@ const FEATURED_PROJECTS = [
         subtitle: 'Cafe Brand Identity',
         description: 'A warm, cozy cafe branding project featuring custom crest stamps, wordmark lockups, and concept sketches.',
         tags: ['Logo Design', 'Branding', 'Typography'],
-        cover: 'assets/images/Brand Identity/pidgeon-coffee-logo.png',
+        cover: 'assets/pidgeon-coffee-panel.png',
         contain: true,
+        bg: '#D9D9D9',
         imagePaths: [
             'assets/images/Brand Identity/pidgeon-coffee-logo.png',
             'assets/images/Brand Identity/pidgeon-coffee-type-logo.png',
@@ -281,8 +313,9 @@ const FEATURED_PROJECTS = [
         subtitle: 'Self-Promo Poster Series',
         description: 'Self-promotional editorial poster series exploring layout grids, typography, and mascot framing.',
         tags: ['Advertising', 'Poster Design', 'Typography'],
-        cover: 'assets/images/Advertising/justapidgeon-portfolio-poster.png',
-        contain: false,
+        cover: 'assets/justapidgeon-studio-panel.png',
+        contain: true,
+        bg: '#141414',
         imagePaths: [
             'assets/images/Advertising/justapidgeon-portfolio-poster.png',
             'assets/images/Advertising/justapidgeon-portfolio-draft-one.png',
@@ -293,12 +326,13 @@ const FEATURED_PROJECTS = [
     },
     {
         id: 'pidgeon-brand',
-        title: 'pidgeon. Mascot System',
+        title: 'pidgeon. Mascot Designs',
         subtitle: 'Personal Character Series',
-        description: 'Sixteen thematic character variations of the core pidgeon mascot — spanning seasonal editions, pop-culture homages, and studio badges.',
+        description: 'Seventeen thematic character variations of the core pidgeon mascot — spanning seasonal editions, pop-culture homages, and studio badges.',
         tags: ['Character Design', 'Branding', 'Illustration'],
-        cover: 'assets/images/Graphics/pidgeons/the-original.png',
+        cover: 'assets/pidgeon-mascot-panel.png',
         contain: true,
+        light: true,
         imagePaths: [
             'assets/images/Graphics/pidgeons/the-original.png',
             'assets/images/Graphics/pidgeons/beanie-pidge.png',
@@ -316,6 +350,7 @@ const FEATURED_PROJECTS = [
             'assets/images/Graphics/pidgeons/reign-the-pidgeon.png',
             'assets/images/Graphics/pidgeons/admin-pidgeon.png',
             'assets/images/Graphics/pidgeons/honey-pidgeon.png',
+            'assets/images/Graphics/pidgeons/joseph-joestar-pidgeon.png',
         ],
     },
 ];
@@ -326,6 +361,8 @@ const FEATURED_PATHS = new Set(
 
 const LOCAL_ARCHIVE_ITEMS = [
     { title: 'Camping Menu', cat: 'Advertising', img: 'assets/images/Advertising/camping-menu.png' },
+    { title: 'Dinner Time In-House Custom Scrim', cat: 'Advertising', img: 'assets/images/Advertising/dinner-time-in-house-custom-scrim.png' },
+    { title: 'NightJXS Banner', cat: 'Advertising', img: 'assets/images/Advertising/nightjxs-banner.png' },
     { title: 'MRC Closed Qualifiers', cat: 'Advertising', img: 'assets/images/Advertising/mrc-closed-qualifiers-poster.jpg' },
     { title: 'Scrim Poster Game 1', cat: 'Advertising', img: 'assets/images/Advertising/scrim-poster-game-1.jpg' },
     { title: 'Scrim Poster Game 2', cat: 'Advertising', img: 'assets/images/Advertising/scrim-poster-game-2.jpg' },
@@ -351,6 +388,8 @@ const LOCAL_ARCHIVE_ITEMS = [
     { title: 'Phi Pi Logo 2', cat: 'Logo Design', img: 'assets/images/Logo Designs/phi-pi-logo-2.png' },
     { title: 'Phi Pi Logo 3', cat: 'Logo Design', img: 'assets/images/Logo Designs/phi-pi-logo-3.png' },
     { title: 'Team Talk Typography', cat: 'Graphic', img: 'assets/images/Graphics/team-talk-typography.jpg' },
+    { title: 'pidgeon Typography Study 1', cat: 'Graphic', img: 'assets/images/Graphics/pidgeon-typography-1.jpg' },
+    { title: 'pidgeon Typography Study 2', cat: 'Graphic', img: 'assets/images/Graphics/pidgeon-typography-2.jpg' },
     { title: 'Cutesy Coffee', cat: 'Graphic', img: 'assets/images/Graphics/cutesy-coffee.png' },
     { title: 'Twitch Friend', cat: 'Graphic', img: 'assets/images/Graphics/twitch-friend.png' },
     { title: 'Americano', cat: 'Graphic', img: 'assets/images/Graphics/americano.png' },
@@ -368,6 +407,9 @@ const LOCAL_ARCHIVE_ITEMS = [
     { title: 'Deadpool Line Art', cat: 'Graphic', img: 'assets/images/Graphics/deadpool-line-art.png' },
     { title: 'Gambit And Rogue Line Art', cat: 'Graphic', img: 'assets/images/Graphics/gambit-and-rogue-line-art.png' },
     { title: 'Invisible Woman Line Art', cat: 'Graphic', img: 'assets/images/Graphics/invisible-woman-line-art.png' },
+    { title: 'Jolyne Cujoh Square', cat: 'Graphic', img: 'assets/images/Graphics/jolyne-cujoh-square.png' },
+    { title: 'Jolyne Cujoh Breakout', cat: 'Graphic', img: 'assets/images/Graphics/jolyne-cujoh-breakout.png' },
+    { title: 'Jolyne Cujoh Blossom', cat: 'Graphic', img: 'assets/images/Graphics/jolyne-cujoh-blossom.png' },
 ];
 
 let allPortfolioItems = [];
@@ -473,9 +515,10 @@ function renderFeaturedProjects(container) {
             ? `${project.imagePaths.length} Assets`
             : '1 Asset';
 
+        const bgStyle = project.bg ? ` style="background: ${project.bg};"` : '';
         el.innerHTML = `
-            <div class="showcase-frame${project.contain ? ' showcase-frame--contain' : ''}">
-                <img src="${project.cover}" alt="${project.title}" loading="lazy">
+            <div class="showcase-frame${project.contain ? ' showcase-frame--contain' : ''}${project.light ? ' showcase-frame--light' : ''}"${bgStyle}>
+                <img src="${project.cover}" alt="${project.title}" loading="lazy"${bgStyle}>
                 <span class="showcase-count">${countLabel}</span>
             </div>
             <div class="showcase-meta">

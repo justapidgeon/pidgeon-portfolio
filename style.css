@@ -640,6 +640,14 @@ body {
     background: #F4F2EC;
 }
 
+.tilted-card--white {
+    background: #FFFFFF;
+}
+
+.tilted-card--white img {
+    filter: none;
+}
+
 .tilted-card:hover {
     transform: translateY(-8px) scale(1.02);
     border-color: rgba(255, 255, 255, 0.32);
@@ -747,6 +755,14 @@ body {
 
 .service-thumb--coffee {
     background: #19160F;
+}
+
+.service-thumb--dinner {
+    background: #F0EEF4;
+}
+
+.service-thumb--light {
+    background: #FFFFFF;
 }
 
 .service-card:hover .service-thumb img {
@@ -1096,6 +1112,11 @@ footer {
     object-fit: contain;
     padding: 2.5rem;
     background: #141414;
+}
+
+.showcase-frame--light,
+.showcase-frame--light img {
+    background: #FFFFFF;
 }
 
 .showcase-item:hover .showcase-frame img {
